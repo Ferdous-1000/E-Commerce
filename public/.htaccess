@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+  Options -Multiviews
+  RewriteEngine On
+  
+  # Allow direct access to physical files or asset media folders if they exist (like images/CSS/JS)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  
+  # Send everything else into index.php as a parameters array variable
+  RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
